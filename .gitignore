@@ -6,6 +6,7 @@ backend/target/
 **/target/
 *.jar
 *.war
+*.tsbuildinfo
 
 # Local databases & runtime data
 backend/data/
