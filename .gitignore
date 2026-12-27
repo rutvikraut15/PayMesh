@@ -1,0 +1,31 @@
+# Dependencies & build outputs
+node_modules/
+**/node_modules/
+frontend/dist/
+backend/target/
+**/target/
+*.jar
+*.war
+
+# Local databases & runtime data
+backend/data/
+*.mv.db
+*.trace.db
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

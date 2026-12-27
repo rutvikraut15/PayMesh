@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: paymesh-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+paymesh:
+  environment: SIMULATION
+  jwt:
+    secret: ${JWT_SECRET:cGF5bWVzaC1kZXYtc2VjcmV0LWtleS1mb3Itc2ltdWxhdGlvbi1vbmx5LWNoYW5nZS1pbi1wcm9kLTIwMjY=}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000}
+  rate-limit:
+    requests-per-minute: ${RATE_LIMIT_RPM:240}
+  kafka:
+    enabled: ${PAYMESH_KAFKA_ENABLED:false}
+    topics:
+      payment-events: paymesh.payment.events
+      payment-dlq: paymesh.payment.events.dlq
+  redis:
+    enabled: ${PAYMESH_REDIS_ENABLED:false}
+  seed:
+    enabled: ${PAYMESH_SEED_ENABLED:true}
+    admin-email: ${PAYMESH_ADMIN_EMAIL:admin@paymesh.dev}
+    admin-password: ${PAYMESH_ADMIN_PASSWORD:Admin@PayMesh2026!}
+  simulation:
+    default-outcome: SUCCESS
+    retry-scheduler-enabled: true
+    outbox-publisher-enabled: true
